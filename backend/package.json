@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "main": "src/index.ts",
   "scripts": {
-    "start": "node dist/index.js",
-    "dev": "concurrently \"nodemon src/index.ts\" \"npm run worker\"",
+    "start": "node initiate && node dist/index.js",
+    "dev": "node initiate && concurrently \"nodemon src/index.ts\" \"npm run worker\"",
     "worker": "ts-node src/workers/generationWorker.ts",
-    "build": "tsc"
+    "build": "node initiate && tsc"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",
